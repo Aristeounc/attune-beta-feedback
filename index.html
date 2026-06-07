@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attune AI Beta Feedback</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f3f7fc 0%, #ffffff 50%, #fffaf5 100%);
+            min-height: 100vh;
+            padding: 32px 16px;
+        }
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 6px rgba(31, 91, 168, 0.08), 0 1px 3px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #1F5BA8 0%, #2E65A4 100%);
+            padding: 40px 24px;
+            text-align: center;
+            border-bottom: 4px solid #F2C744;
+        }
+        .logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+        }
+        .header h1 { font-size: 28px; color: white; margin-bottom: 8px; font-weight: 700; }
+        .header p { color: rgba(255, 255, 255, 0.9); font-size: 16px; }
+        .progress-container {
+            padding: 16px 24px;
+            background: #f8f9fc;
+            border-bottom: 1px solid #e5e9f2;
+        }
+        .progress-bar {
+            height: 4px;
+            background: #e5e9f2;
+            border-radius: 2px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #1F5BA8 0%, #F2C744 100%);
+            transition: width 0.3s ease;
+        }
+        .progress-text {
+            font-size: 12px;
+            color: #6b7280;
+            display: flex;
+            justify-content: space-between;
+        }
+        .form-content { padding: 40px 24px; }
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1F5BA8;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #F2C744;
+        }
+        .form-group { margin-bottom: 28px; }
+        .form-group label {
+            display: block;
+            font-size: 16px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 12px;
+        }
+        .form-group .required { color: #ef4444; }
+        .scale-group { display: flex; gap: 8px; margin-bottom: 8px; }
+        .scale-btn {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #e5e9f2;
+            background: white;
+            color: #6b7280;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 14px;
+        }
+        .scale-btn:hover { border-color: #1F5BA8; background: #f0f6ff; }
+        .scale-btn.active { background: #1F5BA8; color: white; border-color: #1F5BA8; }
+        .scale-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: #9ca3af;
+            margin-top: 4px;
+        }
+        input[type="text"], select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e5e9f2;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+            transition: border-color 0.2s ease;
+            color: #1f2937;
+        }
+        input[type="text"]:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #1F5BA8;
+            box-shadow: 0 0 0 3px rgba(31, 91, 168, 0.1);
+        }
+        textarea { resize: vertical; min-height: 90px; }
+        textarea::placeholder, input::placeholder { color: #d1d5db; }
+        .navigation {
+            display: flex;
+            gap: 12px;
+            padding: 24px;
+            background: #f8f9fc;
+            border-top: 1px solid #e5e9f2;
+        }
+        .nav-btn {
+            flex: 1;
+            padding: 12px 20px;
+            border: 2px solid #e5e9f2;
+            background: white;
+            color: #1f2937;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 15px;
+        }
+        .nav-btn:hover:not(:disabled) { border-color: #1F5BA8; background: #f0f6ff; }
+        .nav-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .nav-btn.next { background: #1F5BA8; color: white; border-color: #1F5BA8; }
+        .nav-btn.next:hover { background: #1a4a8a; border-color: #1a4a8a; }
+        .nav-btn.submit {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            color: white;
+            border-color: transparent;
+        }
+        .nav-btn.submit:hover { box-shadow: 0 4px 12px rgba(5, 150, 105, 0.4); }
+        .success-screen { padding: 80px 24px; text-align: center; }
+        .success-icon { font-size: 64px; margin-bottom: 20px; }
+        .success-screen h2 { font-size: 24px; color: #1f2937; margin-bottom: 12px; font-weight: 700; }
+        .success-screen p { color: #6b7280; font-size: 16px; margin-bottom: 28px; line-height: 1.5; }
+        .hidden { display: none; }
+        @media (max-width: 640px) {
+            .header { padding: 32px 16px; }
+            .header h1 { font-size: 24px; }
+            .form-content { padding: 24px 16px; }
+            .scale-group { gap: 4px; }
+            .scale-btn { padding: 8px 4px; font-size: 12px; }
+            .navigation { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <svg class="logo" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+                <path d="M 132.479 835.113 C 132.619 834.166 132.662 833.219 132.646 832.263 C 136.602 831.684 140.972 830.686 143.968 827.836 C 146.108 825.8 147.096 822.374 148.19 819.709 C 150.642 813.735 152.844 807.661 155.135 801.625 C 162.663 781.789 169.802 761.793 177.562 742.045 C 180.415 734.787 183.135 727.477 186.031 720.236 C 187.131 717.487 187.995 714.476 189.449 711.895 C 192.661 711.86 195.87 711.921 199.083 711.857 C 200.423 713.537 201.065 716.965 201.839 719.015 C 203.85 724.34 205.878 729.658 207.904 734.976 C 216.185 756.716 224.638 778.413 232.635 800.258 C 234.806 806.188 237.095 812.069 239.331 817.975 C 240.647 821.452 241.839 825.594 244.538 828.294 C 246.58 830.337 249.695 831.314 252.459 831.851 C 253.572 832.067 255.227 832.048 256.217 832.571 C 256.106 833.875 256.112 835.556 256.305 836.846 C 245.434 836.457 234.381 836.678 223.497 836.771 C 218.636 836.812 213.66 837.092 208.814 836.779 C 208.681 835.347 208.659 833.797 208.924 832.377 C 212.412 831.714 218.913 832.05 221.314 829.082 C 223.266 826.67 220.939 821.713 220.11 819.192 C 217.154 810.206 213.482 801.456 210.427 792.512 C 209.793 792.061 208.3 792.31 207.505 792.304 C 205.004 792.285 202.502 792.28 200.001 792.283 C 192.168 792.29 184.335 792.285 176.502 792.339 C 174.362 792.353 172.223 792.359 170.083 792.385 C 169.177 792.396 168.02 792.208 167.187 792.594 C 165.839 795.316 165.094 798.413 164.068 801.269 C 161.955 807.148 159.89 813.046 157.866 818.956 C 157.073 821.271 154.791 826.078 156.273 828.432 C 156.979 829.553 158.575 830.05 159.753 830.463 C 162.855 831.551 166.396 831.928 169.652 832.301 C 170.307 833.55 169.463 835.547 169.848 836.915 C 157.411 837.416 144.889 836.27 132.46 836.938 C 132.402 836.322 132.439 835.729 132.479 835.113 Z" fill="white" opacity="0.25"/>
+                <path d="M 132.944 398.601 C 133.082 397.961 133.173 397.637 133.565 397.084 C 137.005 396.485 140.981 397.319 144.5 397.203 C 152.434 396.942 160.325 395.922 168.017 393.946 C 201.128 385.439 228.459 361.088 240.046 328.779 C 245.73 312.93 247.727 295.794 246.6 279.024 C 246.291 274.424 245.802 269.78 245.017 265.234 C 244.09 259.86 242.719 254.326 243.382 248.834 C 244.195 242.115 247.482 235.776 251.03 230.115 C 260.858 214.428 277.388 201.894 296.077 199.561 C 299.772 199.1 303.614 199.126 307.298 199.67 C 332.125 203.332 348.6 224.326 359.246 245.388 C 361.583 250.01 363.551 255.025 365.087 259.969 C 366.787 265.443 368.66 270.881 369.58 276.566 C 370.252 280.717 370.634 284.945 370.361 289.154 C 370.049 293.959 368.903 298.734 369.123 303.566 C 369.292 307.285 370.403 311.112 371.928 314.495 C 377.706 327.315 388.334 337.863 397.337 348.432 C 400.956 352.681 407.129 358.473 407.092 364.507 C 407.067 368.428 403.99 371.395 401.017 373.462 C 394.751 377.819 388.059 382.035 381.46 385.837 C 384.863 393.064 387.224 401.036 380.464 407.272 C 379.448 408.209 378.184 409.25 376.962 409.882 C 378.362 411.87 380.15 413.563 381.437 415.631 C 384.414 420.415 385.618 426.824 383.158 432.061 C 381.377 435.853 377.396 438.865 376.496 443.015 C 375.621 447.049 377.632 451.55 378.138 455.543 C 379.152 463.548 378.888 471.897 375.091 479.196 C 367.897 493.024 351.624 496.351 337.322 495.993 C 325.129 495.687 312.576 493.305 300.41 494.782 C 290.853 495.942 281.152 500.294 273.846 506.534 C 267.943 511.577 263.472 518.357 260.19 525.337 C 252.88 540.882 250.3 558.985 252.485 576.012 C 253.5 583.925 255.432 591.661 257.056 599.459 C 257.647 602.298 258.62 605.142 258.965 608.015 C 257.151 607.495 255.233 605.8 253.774 604.64 C 251.687 602.98 249.472 601.484 247.398 599.804 C 239.619 593.502 231.753 587.303 223.95 581.03 C 204.767 565.608 185.751 549.902 166.981 533.981 C 162.347 530.051 157.636 526.16 152.865 522.399 C 149.057 519.398 144.75 516.605 141.484 512.994 C 142.374 510.666 143.868 508.414 144.999 506.178 C 147.667 500.902 150.407 495.669 152.793 490.26 C 159.923 474.089 164.342 456.136 164.928 438.457 C 165.139 432.092 164.932 425.846 163.835 419.556 C 163.449 417.34 163.073 414.135 161.459 412.442 C 155.434 413.4 149.355 413.578 143.265 413.55 C 140.014 413.535 136.446 413.797 133.259 413.134 C 132.533 412.295 132.886 410.417 132.883 409.365 C 132.874 405.789 132.759 402.173 132.944 398.601 Z" fill="white" opacity="0.15"/>
+            </svg>
+            <h1>Attune AI Beta Feedback</h1>
+            <p>Help us improve your experience &bull; ~5 minutes</p>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+            <div class="progress-text">
+                <span id="sectionNumber">Section 1 of 6</span>
+                <span id="percentComplete">0%</span>
+            </div>
+        </div>
+
+        <form id="betaForm">
+            <div id="formPages" class="form-content"></div>
+            <div id="successScreen" class="success-screen hidden">
+                <div class="success-icon">&#10003;</div>
+                <h2>Thank you!</h2>
+                <p>Your feedback has been saved and will help us make Attune better.</p>
+            </div>
+            <div class="navigation" id="navigation">
+                <button type="button" class="nav-btn" id="prevBtn" style="display: none;">&larr; Back</button>
+                <button type="button" class="nav-btn next" id="nextBtn">Next &rarr;</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const formPages = [
+            {
+                title: 'About You',
+                questions: [
+                    {id: 'name', label: 'Your Name', type: 'text', placeholder: 'First and last name', required: true},
+                    {id: 'context', label: 'What are you using Attune for?', type: 'select', options: ['Dating & relationships', 'Marriage/partnership', 'Sales & business', 'Leadership/management', 'Family conversations', 'Friendships'], required: true},
+                    {id: 'baselineConfidence', label: 'How confident are you with communication in this area right now?', type: 'scale', min: 1, max: 5, labels: ['Not confident', 'Somewhat confident', 'Confident', 'Very confident', 'Extremely confident'], required: true}
+                ]
+            },
+            {
+                title: 'Your Practice with Attune',
+                questions: [
+                    {id: 'sparringPartner', label: 'Which sparring partner did you practice with most?', type: 'select', options: ['The Charmer', 'The Closer', 'The Guilt-Tripper', 'The Stonewaller', 'The Authority', 'The Negotiator', 'I tried multiple'], required: true},
+                    {id: 'confidenceGrowth', label: 'Did your confidence grow after practicing?', type: 'scale', min: 1, max: 5, labels: ['Not at all', 'Slightly', 'Moderately', 'Significantly', 'Dramatically'], required: true},
+                    {id: 'scenarioRealistic', label: 'How realistic were the practice scenarios?', type: 'scale', min: 1, max: 5, labels: ['Not realistic', 'Somewhat', 'Realistic', 'Very realistic', 'Felt like real life'], required: true}
+                ]
+            },
+            {
+                title: 'Using Attune in Real Life',
+                questions: [
+                    {id: 'realWorldUse', label: 'Did you use what you learned in an actual conversation?', type: 'select', options: ['Yes', 'Not yet', 'No'], required: true},
+                    {id: 'realWorldOutcome', label: 'How did it go? (Optional)', type: 'textarea', placeholder: 'What conversation did you have? What changed?', required: false}
+                ]
+            },
+            {
+                title: 'Look & Feel',
+                questions: [
+                    {id: 'appAppearance', label: 'How does the app look overall?', type: 'scale', min: 1, max: 5, labels: ['Unappealing', 'Okay', 'Good', 'Attractive', 'Beautiful'], required: true},
+                    {id: 'interfaceEase', label: 'How easy was it to navigate the app?', type: 'scale', min: 1, max: 5, labels: ['Confusing', 'A bit tricky', 'Neutral', 'Easy', 'Intuitive'], required: true},
+                    {id: 'buttonAndLayoutDesign', label: 'Were buttons, menus, and layouts clear to use?', type: 'scale', min: 1, max: 5, labels: ['Not clear', 'Somewhat clear', 'Clear', 'Very clear', 'Obvious'], required: true},
+                    {id: 'colorAndTypography', label: 'Did the colors and text feel right?', type: 'scale', min: 1, max: 5, labels: ['Wrong', 'Okay', 'Good', 'Very good', 'Perfect'], required: true},
+                    {id: 'performanceAndSpeed', label: 'How fast did the app feel?', type: 'scale', min: 1, max: 5, labels: ['Very slow', 'Slow', 'Normal', 'Fast', 'Very fast'], required: true}
+                ]
+            },
+            {
+                title: 'How It Felt to Use',
+                questions: [
+                    {id: 'toneOfCoach', label: 'What was the tone of the coach feedback?', type: 'select', options: ['Pushy or demanding', 'Neutral and robotic', 'Supportive and kind', 'Encouraging and fun', 'Not sure'], required: true},
+                    {id: 'bugsOrIssues', label: 'Did you run into any bugs, crashes, or problems?', type: 'textarea', placeholder: 'Describe what happened (optional)', required: false}
+                ]
+            },
+            {
+                title: "What's Next?",
+                questions: [
+                    {id: 'wouldUseAgain', label: 'Would you keep using Attune after this beta?', type: 'scale', min: 1, max: 5, labels: ['Definitely not', 'Probably not', 'Maybe', 'Probably yes', 'Definitely yes'], required: true},
+                    {id: 'upgrade', label: 'Would you pay for premium features?', type: 'select', options: ['Yes', 'Maybe', 'No', 'Not sure yet'], required: true}
+                ]
+            }
+        ];
+
+        const formData = {};
+        let currentPage = 0;
+
+        function initForm() {
+            renderPage(currentPage);
+            updateNavigation();
+            updateProgress();
+        }
+
+        function renderPage(pageIndex) {
+            const pagesContainer = document.getElementById('formPages');
+            const page = formPages[pageIndex];
+            pagesContainer.innerHTML = '<h2 class="section-title">' + page.title + '</h2>';
+
+            page.questions.forEach(function(question) {
+                const groupDiv = document.createElement('div');
+                groupDiv.className = 'form-group';
+                let inputHTML = '';
+
+                if (question.type === 'text') {
+                    const value = formData[question.id] || '';
+                    inputHTML = '<label>' + question.label + (question.required ? '<span class="required">*</span>' : '') + '</label>' +
+                        '<input type="text" data-id="' + question.id + '" placeholder="' + (question.placeholder || '') + '" value="' + value + '" ' + (question.required ? 'required' : '') + '>';
+                } else if (question.type === 'scale') {
+                    const value = formData[question.id] || '';
+                    inputHTML = '<label>' + question.label + (question.required ? '<span class="required">*</span>' : '') + '</label><div class="scale-group">';
+                    for (let i = question.min; i <= question.max; i++) {
+                        inputHTML += '<button type="button" class="scale-btn ' + (value == i ? 'active' : '') + '" data-id="' + question.id + '" data-value="' + i + '">' + i + '</button>';
+                    }
+                    inputHTML += '</div><div class="scale-labels"><span>' + question.labels[0] + '</span><span>' + question.labels[question.labels.length - 1] + '</span></div>';
+                } else if (question.type === 'select') {
+                    const value = formData[question.id] || '';
+                    inputHTML = '<label>' + question.label + (question.required ? '<span class="required">*</span>' : '') + '</label>' +
+                        '<select data-id="' + question.id + '"><option value="">Choose an option...</option>';
+                    question.options.forEach(function(opt) {
+                        inputHTML += '<option value="' + opt + '" ' + (value === opt ? 'selected' : '') + '>' + opt + '</option>';
+                    });
+                    inputHTML += '</select>';
+                } else if (question.type === 'textarea') {
+                    const value = formData[question.id] || '';
+                    inputHTML = '<label>' + question.label + (question.required ? '<span class="required">*</span>' : '') + '</label>' +
+                        '<textarea data-id="' + question.id + '" placeholder="' + question.placeholder + '">' + value + '</textarea>';
+                }
+
+                groupDiv.innerHTML = inputHTML;
+                pagesContainer.appendChild(groupDiv);
+            });
+
+            document.querySelectorAll('.scale-btn').forEach(function(btn) {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    var id = btn.dataset.id;
+                    formData[id] = btn.dataset.value;
+                    document.querySelectorAll('[data-id="' + id + '"]').forEach(function(b) { b.classList.remove('active'); });
+                    btn.classList.add('active');
+                });
+            });
+
+            document.querySelectorAll('select, textarea, input[type="text"]').forEach(function(input) {
+                input.addEventListener('change', function() { formData[input.dataset.id] = input.value; });
+                input.addEventListener('input', function() { formData[input.dataset.id] = input.value; });
+            });
+        }
+
+        function updateNavigation() {
+            var prevBtn = document.getElementById('prevBtn');
+            var nextBtn = document.getElementById('nextBtn');
+            prevBtn.style.display = currentPage > 0 ? 'block' : 'none';
+            if (currentPage === formPages.length - 1) {
+                nextBtn.textContent = 'Submit Feedback';
+                nextBtn.classList.add('submit');
+                nextBtn.classList.remove('next');
+            } else {
+                nextBtn.innerHTML = 'Next &rarr;';
+                nextBtn.classList.remove('submit');
+                nextBtn.classList.add('next');
+            }
+        }
+
+        function updateProgress() {
+            var progress = ((currentPage + 1) / formPages.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('sectionNumber').textContent = 'Section ' + (currentPage + 1) + ' of ' + formPages.length;
+            document.getElementById('percentComplete').textContent = Math.round(progress) + '%';
+        }
+
+        function validatePage() {
+            var page = formPages[currentPage];
+            for (var i = 0; i < page.questions.length; i++) {
+                var question = page.questions[i];
+                if (question.required && !formData[question.id]) {
+                    alert('Please answer: ' + question.label);
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        document.getElementById('nextBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            if (!validatePage()) return;
+            if (currentPage === formPages.length - 1) {
+                submitForm();
+            } else {
+                currentPage++;
+                renderPage(currentPage);
+                updateNavigation();
+                updateProgress();
+                window.scrollTo(0, 0);
+            }
+        });
+
+        document.getElementById('prevBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            if (currentPage > 0) {
+                currentPage--;
+                renderPage(currentPage);
+                updateNavigation();
+                updateProgress();
+                window.scrollTo(0, 0);
+            }
+        });
+
+        function submitForm() {
+            formData.timestamp = new Date().toISOString();
+            var scriptUrl = 'https://script.google.com/macros/s/AKfycbyk96C_7INARfaCRAJwAwOZ0ffIdg8BQ7gQon_wjvvoisAqOL15-Cva1K0x099TGfnqDA/exec';
+
+            var submitBtn = document.getElementById('nextBtn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+
+            fetch(scriptUrl, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(formData)
+            })
+            .then(function() {
+                document.getElementById('formPages').innerHTML = '';
+                document.getElementById('successScreen').classList.remove('hidden');
+                document.getElementById('navigation').style.display = 'none';
+                document.getElementById('progressFill').style.width = '100%';
+            })
+            .catch(function() {
+                alert('There was an error submitting your feedback. Please try again.');
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Submit Feedback';
+            });
+        }
+
+        initForm();
+    </script>
+</body>
+</html>
